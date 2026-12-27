@@ -40,23 +40,33 @@ Target (RCSB PDB) + compounds (PubChem)
 | Docking | AutoDock Vina, box centred on the co-crystallised ligand, fixed random seed |
 | Drug-likeness | RDKit descriptors, Lipinski rule of five, QED, ESOL solubility estimate, PAINS and Brenk alerts |
 | Literature check | Crossref API |
-
 ## Results
 
-| Compound | Docking score (kcal/mol) | Lipinski violations | Verdict |
-|---|---|---|---|
-| sitagliptin (control) | | | control |
-| | | | |
+Target: DPP-4 (PDB 1X70). Control: sitagliptin, an approved DPP-4 inhibitor. More negative docking scores mean stronger predicted binding. "Difference" is the compound's score minus the control's score.
 
-**Main finding:**
+| Compound | Docking (kcal/mol) | Difference from control | QED | Lipinski violations | Verdict |
+|---|---|---|---|---|---|
+| sitagliptin (control) | -9.10 | | 0.62 | 0 | control |
+| berberine | -8.22 | +0.88 | 0.67 | 0 | Shortlist: close to control, drug-like |
+| naringenin | -8.16 | +0.94 | 0.74 | 0 | Shortlist: close to control, drug-like |
+| kaempferol | -8.15 | +0.95 | 0.55 | 0 | Shortlist: close to control, drug-like |
+| quercetin | -8.14 | +0.96 | 0.43 | 0 | Shortlist: close to control, drug-like |
+| chlorogenic acid | -8.08 | +1.02 | 0.23 | 1 | Weaker than control |
+| apigenin | -7.97 | +1.13 | 0.63 | 0 | Weaker than control |
+| luteolin | -7.89 | +1.21 | 0.51 | 0 | Weaker than control |
+| curcumin | -7.69 | +1.41 | 0.55 | 0 | Weaker than control |
 
-## Limitations
+Full data: [`phytodock_results.csv`](phytodock_results.csv)
 
-- Docking scores are approximate and rank ideas. They do not prove biological activity.
-- The control gives a reference, but the docking protocol has not yet been validated by re-docking the crystal ligand and measuring RMSD.
-- Drug-likeness rules are guides, and many natural products break them.
-- No molecular dynamics, ADMET modelling or laboratory data are included.
-- Hits need experimental testing.
+**Main finding:** None of the eight plant compounds matched the control drug sitagliptin (-9.10 kcal/mol). Four compounds (berberine, naringenin, kaempferol and quercetin) came within 1 kcal/mol of it while passing Lipinski's rules, making them the most reasonable candidates for follow-up. These are computational predictions and need experimental testing.
+
+**Observations**
+
+- The top four are separated by only 0.08 kcal/mol, which is far smaller than the typical error of docking scores. They should be treated as a group, not ranked against each other.
+- Naringenin had the best overall profile among the shortlisted compounds: the highest drug-likeness (QED 0.74) and no structural warning flags.
+- Berberine docked best but carries a permanently charged nitrogen, which is flagged and may limit absorption.
+- Quercetin and kaempferol have many hydroxyl groups and high polarity (TPSA 131 and 111), so oral absorption may be a concern.
+- Chlorogenic acid scored close to the shortlist but is very polar (logP -0.65, TPSA 164.8) and has the lowest drug-likeness (QED 0.23).
 
 ## Roadmap
 
