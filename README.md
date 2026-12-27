@@ -43,14 +43,12 @@ Target (RCSB PDB) + compounds (PubChem)
 
 ## Results
 
-> Fill this table in with your own run (copy from `phytodock_results.csv`) and add a screenshot.
-
 | Compound | Docking score (kcal/mol) | Lipinski violations | Verdict |
 |---|---|---|---|
 | sitagliptin (control) | | | control |
 | | | | |
 
-**Main finding:** _write one or two sentences about which compounds looked promising and why._
+**Main finding:**
 
 ## Limitations
 
